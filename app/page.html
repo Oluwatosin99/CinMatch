@@ -1,0 +1,191 @@
+"use client"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Play, Star, Calendar, Clock } from "lucide-react"
+import Link from "next/link"
+
+const featuredMovies = [
+  {
+    id: 1,
+    title: "Cosmic Odyssey",
+    genre: "Sci-Fi",
+    year: 2024,
+    rating: 8.7,
+    duration: "148 min",
+    image: "/placeholder.svg?height=400&width=300",
+    description: "An epic journey through space and time",
+  },
+  {
+    id: 2,
+    title: "Shadow Detective",
+    genre: "Thriller",
+    year: 2024,
+    rating: 8.2,
+    duration: "132 min",
+    image: "/placeholder.svg?height=400&width=300",
+    description: "A gripping mystery in the dark streets",
+  },
+  {
+    id: 3,
+    title: "Heartstrings",
+    genre: "Romance",
+    year: 2024,
+    rating: 7.9,
+    duration: "115 min",
+    image: "/placeholder.svg?height=400&width=300",
+    description: "A love story that transcends time",
+  },
+  {
+    id: 4,
+    title: "Laugh Out Loud",
+    genre: "Comedy",
+    year: 2024,
+    rating: 8.1,
+    duration: "98 min",
+    image: "/placeholder.svg?height=400&width=300",
+    description: "The funniest movie of the year",
+  },
+  {
+    id: 5,
+    title: "Dragon's Quest",
+    genre: "Fantasy",
+    year: 2024,
+    rating: 8.5,
+    duration: "156 min",
+    image: "/placeholder.svg?height=400&width=300",
+    description: "An adventure in a magical realm",
+  },
+  {
+    id: 6,
+    title: "Speed Chase",
+    genre: "Action",
+    year: 2024,
+    rating: 8.0,
+    duration: "124 min",
+    image: "/placeholder.svg?height=400&width=300",
+    description: "High-octane action and stunts",
+  },
+]
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+      {/* Header */}
+      <header className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="relative z-10 container mx-auto px-4 py-8">
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center space-x-2">
+              <Play className="h-8 w-8 text-yellow-400" />
+              <h1 className="text-3xl font-bold text-white">CineMatch</h1>
+            </div>
+            <nav className="hidden md:flex space-x-6">
+              <a href="#" className="text-white/80 hover:text-white transition-colors">
+                Home
+              </a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors">
+                Movies
+              </a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors">
+                TV Shows
+              </a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors">
+                My List
+              </a>
+            </nav>
+          </div>
+
+          {/* Hero Section */}
+          <div className="text-center py-16">
+            <h2 className="text-5xl md:text-7xl font-bold text-white mb-6">
+              Discover Your Next
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">
+                Favorite Movie
+              </span>
+            </h2>
+            <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+              Get personalized movie recommendations based on your taste. Explore thousands of movies across all genres.
+            </p>
+            <Link href="/filter">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-black font-semibold px-8 py-4 text-lg rounded-full transform hover:scale-105 transition-all duration-200"
+              >
+                Find Your Movie
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Featured Movies Section */}
+      <section className="container mx-auto px-4 py-16">
+        <h3 className="text-3xl font-bold text-white mb-8 text-center">Featured Movies</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredMovies.map((movie) => (
+            <Card
+              key={movie.id}
+              className="bg-white/10 backdrop-blur-md border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105 group"
+            >
+              <CardContent className="p-0">
+                <div className="relative overflow-hidden rounded-t-lg">
+                  <img
+                    src={movie.image || "/placeholder.svg"}
+                    alt={movie.title}
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  <div className="absolute top-4 right-4 bg-black/70 rounded-full px-2 py-1 flex items-center space-x-1">
+                    <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                    <span className="text-white text-sm font-semibold">{movie.rating}</span>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <h4 className="text-xl font-bold text-white mb-2">{movie.title}</h4>
+                  <p className="text-white/70 mb-4">{movie.description}</p>
+                  <div className="flex items-center justify-between text-sm text-white/60 mb-4">
+                    <div className="flex items-center space-x-1">
+                      <Calendar className="h-4 w-4" />
+                      <span>{movie.year}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Clock className="h-4 w-4" />
+                      <span>{movie.duration}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                      {movie.genre}
+                    </span>
+                    <Button variant="ghost" className="text-white hover:text-yellow-400 hover:bg-white/10">
+                      Watch Now
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link href="/filter">
+            <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold px-8 py-3 rounded-full">
+              Find More Movies
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black/30 backdrop-blur-md border-t border-white/10 mt-16">
+        <div className="container mx-auto px-4 py-8">
+          <div className="flex items-center justify-center space-x-2 mb-4">
+            <Play className="h-6 w-6 text-yellow-400" />
+            <span className="text-xl font-bold text-white">CineMatch</span>
+          </div>
+          <p className="text-center text-white/60">© 2024 CineMatch. Discover your perfect movie match.</p>
+        </div>
+      </footer>
+    </div>
+  )
+}
